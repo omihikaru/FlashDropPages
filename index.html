@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快传 FlashDrop — 手机文件局域网直传电脑，无需安装手机 App</title>
+<meta name="description" content="快传（FlashDrop）让手机通过同一 Wi-Fi 把照片、视频和文件直接传到 Windows 电脑：扫码网页上传、iPhone 快捷指令、双向文本互传，文件不经过云端。Windows 10 1809+ / x64，Microsoft Store 下载。">
+<meta name="keywords" content="快传,FlashDrop,文件传输,局域网传输,手机传电脑,扫码传文件,无线传输,iPhone快捷指令,Windows">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="OMIHIKARU">
+<meta name="theme-color" content="#0F172A">
+<meta name="application-name" content="快传 FlashDrop">
+<meta name="apple-mobile-web-app-title" content="快传">
+<link rel="canonical" href="https://omihikaru.github.io/FlashDropPages/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="快传 FlashDrop">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="快传 FlashDrop — 手机文件局域网直传电脑">
+<meta property="og:description" content="手机不用装 App：扫码或 iPhone 快捷指令，把照片、视频和文件通过同一 Wi-Fi 直接传到 Windows 电脑，文件不经过云端。">
+<meta property="og:url" content="https://omihikaru.github.io/FlashDropPages/">
+<meta property="og:image" content="https://omihikaru.github.io/FlashDropPages/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="快传 FlashDrop 应用界面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="快传 FlashDrop — 手机文件局域网直传电脑">
+<meta name="twitter:description" content="手机不用装 App：扫码或 iPhone 快捷指令，通过同一 Wi-Fi 把文件直接传到 Windows 电脑。">
+<meta name="twitter:image" content="https://omihikaru.github.io/FlashDropPages/assets/og-cover.jpg">
+
+<link rel="icon" type="image/png" sizes="256x256" href="assets/app-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+<style>
+  :root{
+    --ink:#0F172A;
+    --ink-2:#243244;
+    --muted:#5B6B76;
+    --accent:#0E7C6B;
+    --accent-2:#129A84;
+    --accent-soft:#E7F4F0;
+    --bg:#F6F8F7;
+    --card:#FFFFFF;
+    --line:#E1E8E5;
+    --shadow:0 24px 48px -20px rgba(15,23,42,.28);
+    --radius:16px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid #8FD8C8;outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+  .skip:focus{left:16px;top:12px}
+  .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:84px}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,248,247,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(225,232,229,.9);
+  }
+  .header-inner{display:flex;align-items:center;gap:24px;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;font-size:17px;letter-spacing:.01em}
+  .brand:hover{text-decoration:none}
+  .brand .cn{font-size:17px}
+  .brand .en{font-weight:600;font-size:13px;color:var(--muted);letter-spacing:.02em}
+  .brand-mark{width:34px;height:34px;flex:none;display:block;object-fit:contain}
+  .nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .nav a{color:var(--ink-2);font-size:14.5px;font-weight:500}
+  .nav a:hover{color:var(--accent);text-decoration:none}
+  .header-cta{
+    display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;
+    padding:9px 16px;border-radius:10px;font-size:14px;font-weight:600;
+  }
+  .header-cta:hover{background:#1B2A40;text-decoration:none;color:#fff}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 22px;border-radius:11px;font-weight:650;font-size:15.5px;
+    border:1px solid transparent;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 22px -10px rgba(14,124,107,.75)}
+  .btn-primary:hover{background:var(--accent-2);color:#fff}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 2px 6px rgba(15,23,42,.04)}
+  .btn-ghost:hover{background:#FBFCFC;color:var(--ink)}
+  .btn .ico{width:18px;height:18px;flex:none}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .cta-note{font-size:13.5px;color:var(--muted);margin:12px 0 0;text-wrap:pretty}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1000px 460px at 82% -12%, #DCF1EA 0%, rgba(220,241,234,0) 62%),
+      radial-gradient(760px 420px at 6% 108%, #EAF1F8 0%, rgba(234,241,248,0) 60%),
+      var(--bg);
+    padding:72px 0 84px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  .hero-grid>*,.privacy-grid>*,.download-card>*,.channels>*,.steps>*,.features>*{min-width:0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:13px;font-weight:600;color:var(--accent);
+    box-shadow:0 2px 8px rgba(15,23,42,.04);
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{
+    margin:0 0 18px;font-size:clamp(34px,4.4vw,52px);line-height:1.18;
+    letter-spacing:-.025em;font-weight:800;
+  }
+  h1 .accent{color:var(--accent)}
+  .lede{font-size:17px;color:var(--muted);max-width:34em;margin:0 0 28px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 4px;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
+  .hero-points li{display:flex;align-items:center;gap:7px}
+  .hero-points svg{width:15px;height:15px;color:var(--accent);flex:none}
+  .hero-figure{margin:0}
+  .shot{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:#fff;box-shadow:var(--shadow);
+  }
+  .shot img{width:100%;height:auto}
+  .shot-caption{font-size:12.5px;color:var(--muted);margin:12px 2px 0;text-align:center}
+
+  /* Section base */
+  .section{padding:76px 0}
+  .section-head{max-width:640px;margin:0 0 36px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h2{margin:0 0 12px;font-size:clamp(25px,3vw,34px);line-height:1.26;letter-spacing:-.02em;font-weight:800}
+  .section-head p{margin:0;color:var(--muted);font-size:16px}
+
+  /* Channels */
+  .channels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .channel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 24px;display:flex;gap:18px;align-items:flex-start;
+  }
+  .channel .ico-box{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+  .channel .ico-box svg{width:23px;height:23px}
+  .channel h3{margin:1px 0 6px;font-size:18px;letter-spacing:-.01em}
+  .channel p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 24px;
+  }
+  .step .num{
+    counter-increment:step;width:34px;height:34px;border-radius:10px;
+    background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;margin-bottom:14px;
+  }
+  .step .num::before{content:counter(step)}
+  .step h3{margin:0 0 7px;font-size:17.5px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* Features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 22px 20px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .feature:hover{transform:translateY(-3px);border-color:#CFE3DD;box-shadow:0 14px 30px -18px rgba(15,23,42,.35)}
+  .feature .ico-box{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .feature .ico-box svg{width:20px;height:20px}
+  .feature h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.01em}
+  .feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+
+  /* Privacy (dark) */
+  .privacy{background:var(--ink);color:#E8EEF5;padding:80px 0}
+  .privacy-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start}
+  .privacy .kicker{color:#7FD8C2}
+  .privacy h2{color:#fff;margin-bottom:16px}
+  .privacy .intro{color:#A9B7C6;font-size:15.5px;margin:0 0 22px}
+  .privacy a.link{color:#8FE0CB;font-weight:600}
+  .privacy-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .privacy-list li{display:flex;gap:14px;align-items:flex-start}
+  .privacy-list .check{
+    width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;
+    background:rgba(127,216,194,.14);color:#7FD8C2;display:flex;align-items:center;justify-content:center;
+  }
+  .privacy-list .check svg{width:14px;height:14px}
+  .privacy-list strong{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}
+  .privacy-list span{color:#A9B7C6;font-size:14px;line-height:1.65}
+
+  /* Download */
+  .download-card{
+    background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFC 100%);
+    border:1px solid var(--line);border-radius:20px;padding:38px;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:start;
+    box-shadow:0 20px 44px -28px rgba(15,23,42,.35);
+  }
+  .download-card h2{margin-bottom:10px}
+  .download-card .price-note{
+    display:inline-flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none;
+  }
+  .price-note li{
+    background:var(--accent-soft);color:#0B5F52;border-radius:999px;
+    padding:5px 12px;font-size:13px;font-weight:600;
+  }
+  .req{background:#F7FAF9;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .req h3{margin:0 0 12px;font-size:15.5px}
+  .req ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
+  .req li{margin:6px 0}
+  .req .fine{font-size:13px;color:#7A8894;margin:12px 0 0}
+
+  /* FAQ */
+  .faq{max-width:860px}
+  .faq details{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0 22px;margin-bottom:12px;
+  }
+  .faq details[open]{border-color:#CFE3DD;box-shadow:0 10px 24px -20px rgba(15,23,42,.4)}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:18px 30px 18px 0;position:relative;
+    font-weight:650;font-size:15.5px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+    color:var(--accent);font-size:20px;font-weight:400;line-height:1;
+  }
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+
+  /* English */
+  .english{background:#F2F6F4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0}
+  .english-inner{max-width:880px;margin:0 auto}
+  .english h2{font-size:clamp(24px,2.8vw,32px)}
+  .english h3{margin:26px 0 8px;font-size:17px}
+  .english p{color:var(--muted);font-size:15px;margin:0 0 10px}
+  .english ul{color:var(--muted);font-size:14.5px;margin:0;padding-left:22px}
+  .english li{margin:6px 0}
+  .english .cta-row{margin-top:24px}
+
+  /* Footer */
+  .site-footer{padding:40px 0 46px;background:var(--bg)}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-start;justify-content:space-between}
+  .footer-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+  .footer-links a{color:var(--ink-2)}
+  .legal{font-size:12.5px;color:#7A8894;margin:22px 0 0;max-width:760px}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero{padding:54px 0 64px}
+    .privacy-grid{grid-template-columns:1fr;gap:32px}
+    .download-card{grid-template-columns:1fr;gap:28px;padding:30px 26px}
+    .features{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .channels{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+  @media (max-width:620px){
+    .container{padding:0 18px}
+    .section{padding:58px 0}
+    .features{grid-template-columns:1fr}
+    .header-inner{height:62px}
+    .hero-points{gap:6px 14px;font-size:13px}
+    .btn{width:100%}
+    .cta-row{gap:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://omihikaru.github.io/FlashDropPages/#app",
+      "name": "快传",
+      "alternateName": ["FlashDrop", "快传 FlashDrop"],
+      "description": "快传（FlashDrop）是一款 Windows 局域网文件接收工具：手机无需安装 App，扫描二维码或使用 iPhone 快捷指令，即可把照片、视频和文件通过同一 Wi-Fi 直接传到电脑，文件不经过云端。",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "File Transfer",
+      "operatingSystem": "Windows 10 version 1809 (10.0.17763) or later; Windows 11",
+      "softwareVersion": "1.1.0.0",
+      "inLanguage": ["zh-CN", "en-US"],
+      "url": "https://omihikaru.github.io/FlashDropPages/",
+      "screenshot": "https://omihikaru.github.io/FlashDropPages/assets/screenshot-zh.jpg",
+      "installUrl": "https://apps.microsoft.com/detail/9N3Q09ZGLR0L",
+      "downloadUrl": "https://apps.microsoft.com/detail/9N3Q09ZGLR0L",
+      "publisher": {
+        "@type": "Organization",
+        "name": "OMIHIKARU"
+      },
+      "featureList": [
+        "扫码网页上传，手机无需安装 App",
+        "iPhone 快捷指令从分享菜单一步发送",
+        "手机与电脑双向文本互传（单条上限 64 KB）",
+        "单次最多 200 个文件，支持整个文件夹与大文件流式写入",
+        "接收完成 Windows 通知与按日期归档",
+        "托盘常驻后台接收与已配对设备管理",
+        "简体中文 / English 界面即时切换"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "7.00",
+        "priceCurrency": "CNY",
+        "availability": "https://schema.org/InStock",
+        "url": "https://apps.microsoft.com/detail/9N3Q09ZGLR0L"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://omihikaru.github.io/FlashDropPages/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "手机需要安装 App 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。手机和电脑连接同一个 Wi-Fi，用相机或浏览器扫描电脑上的二维码，就能在网页里选择文件上传。iPhone 用户也可以使用「快捷指令」，从分享菜单一步发送到电脑。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "文件会上传到云端吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。手机与电脑在同一局域网内直连，文件不经过任何中转服务器；应用未声明互联网访问能力，不会把文件上传到互联网。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "接收的文件保存在哪里？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "默认保存在 %USERPROFILE%\\Downloads\\快传，可在「接收设置」中改为任意文件夹，保存后立即生效。同名文件会自动改名为「文件名 (1).扩展名」，不会覆盖原文件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些手机和电脑？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "手机端只需要浏览器，iOS、Android 与鸿蒙设备都可以通过扫码网页上传；电脑需要 Windows 10 版本 1809（build 17763）或更高的 x64 设备，Windows 11 可用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "快传需要付费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "快传是 Microsoft Store 付费应用，提供 1 天免费试用；无内购、无订阅、无广告。中国区基础价格为 ¥7，其他市场以 Microsoft Store 显示的价格为准。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="快传 FlashDrop 首页">
+      <img class="brand-mark" src="assets/app-icon.png" width="34" height="34" alt="" aria-hidden="true">
+      <span class="cn">快传</span>
+      <span class="en">FlashDrop</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#channels">接入方式</a>
+      <a href="#features">功能</a>
+      <a href="#privacy">隐私</a>
+      <a href="#faq">常见问题</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+    <a class="header-cta" href="ms-windows-store://pdp/?productid=9N3Q09ZGLR0L" data-store-deeplink>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      获取应用
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Windows 10 / 11 · 无需安装手机 App</p>
+        <h1 id="hero-title">手机文件，<br><span class="accent">局域网直传</span>电脑</h1>
+        <p class="lede">快传（FlashDrop）让你用手机浏览器扫码，或通过 iPhone 快捷指令，把照片、视频和文件直接发送到 Windows 电脑。文件不经过云端，也不上传互联网。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="ms-windows-store://pdp/?productid=9N3Q09ZGLR0L" data-store-deeplink>
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.5v7.1H3V5.6Zm8.6-1.3L21 2.8v8.8h-9.4V4.3ZM3 12.9h7.4v7.1L3 18.9v-6Zm8.6 0H21v8.9l-9.4-1.4v-7.5Z"/></svg>
+            在 Microsoft Store 获取
+          </a>
+          <a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9N3Q09ZGLR0L" target="_blank" rel="noopener">网页版商店</a>
+        </div>
+        <p class="cta-note">付费应用 · 1 天免费试用 · 中英双语 · 非 Windows 设备将跳转网页版商店</p>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>文件不经过云端</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>无需注册账号</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5 11-11"/></svg>无广告、无内购</li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <div class="shot">
+          <img src="assets/screenshot-zh.jpg" alt="快传主界面：左侧显示二维码、6 位配对码与上传地址，右侧是最近接收的文件列表" width="1200" height="882" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="shot-caption">快传 1.1.0.0 主界面 · 扫码即可开始接收</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="channels" aria-labelledby="channels-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">两种接入方式</p>
+        <h2 id="channels-title">扫码即用，也可以常驻分享菜单</h2>
+        <p>两条通道都走同一台电脑上的接收服务，任选一种即可。</p>
+      </div>
+      <div class="channels">
+        <article class="channel">
+          <div class="ico-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14h1M14 19v2M18 18h3v3h-3"/></svg>
+          </div>
+          <div>
+            <h3>扫码 · 网页</h3>
+            <p>电脑显示二维码和 6 位配对码。手机扫码后自动完成配对，直接在浏览器里选择文件或整个文件夹上传，无需安装任何手机 App。</p>
+          </div>
+        </article>
+        <article class="channel">
+          <div class="ico-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M9 14h6M12 11v6"/></svg>
+          </div>
+          <div>
+            <h3>iPhone · 快捷指令</h3>
+            <p>复制专用上传地址，在「快捷指令」里配置一次；之后在相册或任意 App 的分享菜单里点一下，文件就传到电脑。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">使用方式</p>
+        <h2 id="how-title">三步完成第一次传输</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num" aria-hidden="true"></div>
+          <h3>打开快传</h3>
+          <p>接收服务自动启动，主界面显示二维码、6 位配对码和本机地址。</p>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true"></div>
+          <h3>手机扫码</h3>
+          <p>手机与电脑连同一个 Wi-Fi，扫码自动配对；也可以打开地址手动输入配对码。</p>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true"></div>
+          <h3>选择并发送</h3>
+          <p>在网页里选文件、文件夹或粘贴文本，电脑立即接收并弹出通知。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">主要功能</p>
+        <h2 id="features-title">为日常传输准备的细节</h2>
+        <p>从多文件上传到接收归档，尽量减少在电脑前的重复操作。</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="ico-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></div>
+          <h3>多文件与文件夹</h3>
+          <p>单次最多 200 个文件，支持整文件夹上传；大文件边接收边写入，不占用大量内存。</p>
+        </article>
+        <article class="feature">
+          <div class="ico-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 7h4M10 11h4M10 15h2"/></svg></div>
+          <h3>双向文本互传</h3>
+          <p>手机发来的文本自动写入电脑剪贴板；电脑也能把文本发回手机，单条上限 64 KB。</p>
+        </article>
+        <article class="feature">
+          <div class="ico-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg></div>
+          <h3>接收完成通知</h3>
+          <p>文件到达后弹出 Windows 通知，点击通知或「打开文件夹」即可定位到文件。</p>
+        </article>
+        <article class="feature">
+          <div class="ico-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>按日期归档</h3>
+          <p>可按 yyyy-MM-dd 自动建立子目录；同名文件自动改名为「文件名 (1)」，不会覆盖原文件。</p>
+        </article>
+        <article class="feature">
+          <div class="ico-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <h3>托盘常驻</h3>
+          <p>关闭主窗口后仍在系统托盘后台接收，托盘菜单可快速打开主界面、接收目录或退出。</p>
+        </article>
+        <article class="feature">
+          <div class="ico-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="10" rx="2"/><rect x="16" y="10" width="5" height="9" rx="1.5"/><path d="M6 18h7"/></svg></div>
+          <h3>设备管理</h3>
+          <p>查看已配对设备，随时断开单个或全部设备；断开后对应令牌立即失效。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="container privacy-grid">
+      <div>
+        <p class="kicker">隐私与安全</p>
+        <h2 id="privacy-title">文件只走你的局域网</h2>
+        <p class="intro">快传不设服务器，也没有账号体系。手机与电脑在同一局域网内直连，数据不经过任何中转；应用未声明互联网访问能力，不会把文件上传到互联网。</p>
+        <p><a class="link" href="https://flashdropprivacy.kicp.fun/" target="_blank" rel="noopener">阅读完整隐私政策 →</a></p>
+      </div>
+      <ul class="privacy-list">
+        <li>
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+          <div><strong>局域网直连，不经过云端</strong><span>同一 Wi-Fi 下手机与电脑直接传输，文件不会上传到任何服务器。</span></div>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+          <div><strong>配对码 + 会话令牌</strong><span>6 位配对码默认 30 分钟有效；配对后使用本机会话令牌，服务端只保存 SHA-256 哈希。</span></div>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+          <div><strong>输错限流</strong><span>同一 IP 在 10 分钟内连续输错 5 次会被暂时拒绝；已配对会话最多保留 20 个。</span></div>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+          <div><strong>设置只存本机</strong><span>接收目录、端口与界面语言等设置全部保存在电脑上；无账号、无广告、无统计、无遥测。</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="container">
+      <div class="download-card">
+        <div>
+          <p class="kicker">下载与价格</p>
+          <h2 id="download-title">在 Windows 上安装快传</h2>
+          <ul class="price-note">
+            <li>付费应用</li>
+            <li>1 天免费试用</li>
+            <li>无内购 · 无订阅 · 无广告</li>
+          </ul>
+          <p class="lede" style="font-size:15.5px;margin-bottom:22px">通过 Microsoft Store 分发，购买后长期使用。中国区基础价格 ¥7，其他市场以商店显示为准。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="ms-windows-store://pdp/?productid=9N3Q09ZGLR0L" data-store-deeplink>
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.5v7.1H3V5.6Zm8.6-1.3L21 2.8v8.8h-9.4V4.3ZM3 12.9h7.4v7.1L3 18.9v-6Zm8.6 0H21v8.9l-9.4-1.4v-7.5Z"/></svg>
+              打开 Microsoft Store
+            </a>
+            <a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9N3Q09ZGLR0L" target="_blank" rel="noopener">网页版商店</a>
+          </div>
+          <p class="cta-note">深链仅在 Windows 上有效；其他设备会自动跳转到 apps.microsoft.com 的商店页面。</p>
+        </div>
+        <div class="req">
+          <h3>系统要求</h3>
+          <ul>
+            <li>Windows 10 版本 1809（build 17763）或更高，Windows 11 可用</li>
+            <li>x64 电脑（当前发布为 x64）</li>
+            <li>手机与电脑连接同一个 Wi-Fi / 局域网</li>
+            <li>已内置 .NET 与 Windows App SDK，无需另外安装运行时</li>
+            <li>仅在局域网内工作，不需要互联网连接</li>
+          </ul>
+          <p class="fine">局域网 HTTP 传输不做端到端加密，建议在可信的家庭或办公网络中使用；在公共 Wi-Fi 下请谨慎开启接收服务。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="container faq">
+      <div class="section-head">
+        <p class="kicker">常见问题</p>
+        <h2 id="faq-title">你可能想知道</h2>
+      </div>
+      <details open>
+        <summary>手机需要安装 App 吗？</summary>
+        <p>不需要。手机和电脑连接同一个 Wi-Fi，用相机或浏览器扫描电脑上的二维码，就能在网页里选择文件上传。iPhone 用户也可以使用「快捷指令」，从分享菜单一步发送到电脑。</p>
+      </details>
+      <details>
+        <summary>文件会上传到云端吗？</summary>
+        <p>不会。手机与电脑在同一局域网内直连，文件不经过任何中转服务器；应用未声明互联网访问能力，不会把文件上传到互联网。</p>
+      </details>
+      <details>
+        <summary>接收的文件保存在哪里？</summary>
+        <p>默认保存在 <code>%USERPROFILE%\Downloads\快传</code>，可在「接收设置」中改为任意文件夹，保存后立即生效。同名文件会自动改名为「文件名 (1).扩展名」，不会覆盖原文件。</p>
+      </details>
+      <details>
+        <summary>支持哪些手机和电脑？</summary>
+        <p>手机端只需要浏览器，iOS、Android 与鸿蒙设备都可以通过扫码网页上传；电脑需要 Windows 10 版本 1809（build 17763）或更高的 x64 设备，Windows 11 可用。</p>
+      </details>
+      <details>
+        <summary>快传需要付费吗？</summary>
+        <p>快传是 Microsoft Store 付费应用，提供 1 天免费试用；无内购、无订阅、无广告。中国区基础价格为 ¥7，其他市场以 Microsoft Store 显示的价格为准。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="english" id="en" lang="en" aria-labelledby="en-title">
+    <div class="container english-inner">
+      <p class="kicker">English</p>
+      <h2 id="en-title">FlashDrop — send files from your phone to your PC over Wi-Fi</h2>
+      <p>FlashDrop sends photos, videos, and files from your phone straight to your Windows PC over your local network. Scan the QR code in your phone's browser—no phone app required—or set up the optional iPhone Shortcut and send from any app's Share sheet. Files never go through the cloud.</p>
+
+      <h3>Highlights</h3>
+      <ul>
+        <li>QR web upload with a 6-digit pairing code; the phone only needs a browser.</li>
+        <li>Optional iPhone Shortcut for one-step sending from the Share sheet.</li>
+        <li>Two-way text transfer: phone text goes to your PC clipboard, and text can be sent back to the phone (up to 64 KB per message).</li>
+        <li>Up to 200 files per upload, including whole folders; large files stream straight to disk.</li>
+        <li>Windows notifications, optional date folders, tray mode, device management, and an English / Simplified Chinese interface.</li>
+      </ul>
+
+      <h3>Requirements</h3>
+      <p>Windows 10 version 1809 (build 17763) or later on an x64 PC, with the phone and PC on the same Wi-Fi or LAN. No separate .NET or Windows App SDK runtime is required, and no internet connection is needed.</p>
+
+      <h3>Privacy</h3>
+      <p>Your phone and PC connect directly on your local network. Files are not routed through the cloud and are never uploaded to the internet. The app declares no internet capability and has no account system, ads, analytics, or telemetry. Read the <a href="https://flashdropprivacy.kicp.fun/" target="_blank" rel="noopener">full privacy policy</a>.</p>
+
+      <h3>Get FlashDrop</h3>
+      <p>FlashDrop is a paid Microsoft Store app with a 1-day free trial. There are no in-app purchases, subscriptions, or ads. The base price in China is ¥7; other markets use the price shown in the Store.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="ms-windows-store://pdp/?productid=9N3Q09ZGLR0L" data-store-deeplink>
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.5v7.1H3V5.6Zm8.6-1.3L21 2.8v8.8h-9.4V4.3ZM3 12.9h7.4v7.1L3 18.9v-6Zm8.6 0H21v8.9l-9.4-1.4v-7.5Z"/></svg>
+          Get it from Microsoft Store
+        </a>
+        <a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9N3Q09ZGLR0L" target="_blank" rel="noopener">Open web Store</a>
+      </div>
+      <p class="cta-note">The app link works on Windows only; other devices open the web Store page automatically.</p>
+
+      <figure class="hero-figure" style="margin-top:36px">
+        <div class="shot">
+          <img src="assets/screenshot-en.jpg" alt="FlashDrop main window: QR code and 6-digit pairing code on the left, recent received files on the right" width="1200" height="882" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="shot-caption">FlashDrop 1.1.0.0 main window</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/app-icon.png" width="26" height="26" alt="" aria-hidden="true">
+        快传（FlashDrop）
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="https://flashdropprivacy.kicp.fun/" target="_blank" rel="noopener">隐私政策</a>
+        <a href="https://apps.microsoft.com/detail/9N3Q09ZGLR0L" target="_blank" rel="noopener">Microsoft Store</a>
+        <a href="mailto:omihikaru@hotmail.com">omihikaru@hotmail.com</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 OMIHIKARU. 保留所有权利。快传通过 Microsoft Store 分发。Microsoft、Windows 和 Microsoft Store 是 Microsoft Corporation 的商标。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var WEB_STORE = 'https://apps.microsoft.com/detail/9N3Q09ZGLR0L';
+  var isWindows = /Windows NT|Windows Phone|Win64|WOW64/i.test(navigator.userAgent);
+  var links = document.querySelectorAll('a[data-store-deeplink]');
+
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (event) {
+      if (!isWindows) {
+        event.preventDefault();
+        window.location.href = WEB_STORE;
+        return;
+      }
+      var fallback = window.setTimeout(function () {
+        if (document.visibilityState === 'visible' && document.hasFocus()) {
+          window.location.href = WEB_STORE;
+        }
+      }, 1600);
+      window.addEventListener('blur', function () {
+        window.clearTimeout(fallback);
+      }, { once: true });
+    });
+  }
+})();
+</script>
+</body>
+</html>
